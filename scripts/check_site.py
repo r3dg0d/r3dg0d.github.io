@@ -37,11 +37,15 @@ BANNED = {
     "retired GitHub org business-forge": r"business[-_ ]?forge",
     "C++ preference claim": r"(?:favou?rite\s+(?:programming\s+)?language|mostly\s+c\+\+|primarily\s+a\s+c\+\+|c\+\+\s+(?:is\s+)?(?:old\s+and\s+proven|my\s+favou?rite)|c\+\+\s*[—-]+\s*favou?rite)",
     "old standalone xAI branding": r"\bxAI\b",
+    "retired project UnhingedAI": r"unhinged[-_ ]?ai",
+    "retired project OpenBrain AI": r"open[-_ ]?brain",
+    "old space theme": r"nebula|starfield|galaxy",
 }
 OWNER = "r3dg0d"
-ALLOWED_HOSTS = {"github.com", "www.eff.org", "r3dg0d.github.io", "github-readme-stats.vercel.app", "schema.org"}
+ALLOWED_HOSTS = {"github.com", "www.eff.org", "r3dg0d.github.io", "schema.org"}
 TOOLS = ["Claude Code", "ChatGPT Codex", "Gemini", "SpaceXSI Grok Bot", "Cursor"]
-TEXT_FILES = ["index.html", "README.md", "data/projects.json", "sitemap.xml", "robots.txt"]
+TEXT_FILES = ["index.html", "404.html", "README.md", "data/projects.json", "sitemap.xml", "robots.txt",
+              "assets/css/site.css", "assets/js/site.js", "site.webmanifest"]
 
 
 class Page(HTMLParser):
@@ -61,6 +65,8 @@ class Page(HTMLParser):
         self.imgs: list[dict] = []
         self.jsonld: list[str] = []
         self._in_ld = False
+        self.assets: list[str] = []
+        self.uses: list[str] = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -77,6 +83,11 @@ class Page(HTMLParser):
                 self.meta[key] = a.get("content", "")
         if tag == "link" and a.get("rel"):
             self.links[a["rel"]] = a.get("href", "")
+            self.assets.append(a.get("href", ""))
+        if tag in ("script", "img", "source") and a.get("src"):
+            self.assets.append(a["src"])
+        if tag == "use" and a.get("href"):
+            self.uses.append(a["href"])
         if tag == "title":
             self._in_title = True
         if len(tag) == 2 and tag[0] == "h" and tag[1] in "123456":
@@ -190,6 +201,26 @@ def check_metadata(page: Page) -> list[str]:
     return p
 
 
+def check_assets(page: Page, label: str = "index.html") -> list[str]:
+    """Every stylesheet, script, image and icon is a local file: no third-party requests."""
+    p: list[str] = []
+    for ref in page.assets:
+        if ref.startswith(("http://", "https://", "//")):
+            if not ref.startswith("https://r3dg0d.github.io/"):
+                p.append(f"{label}: third-party resource {ref}")
+            continue
+        path = ref.split("?")[0].split("#")[0]
+        if path and not (ROOT / path.lstrip("/")).is_file():
+            p.append(f"{label}: missing file for {ref}")
+    for ref in page.uses:
+        if ref.startswith("#") and ref[1:] not in page.ids:
+            p.append(f"{label}: <use href={ref}> has no matching symbol")
+    for name in ("favicon.svg", "favicon.png", "apple-touch-icon.png", "icon-512.png", "404.html", "site.webmanifest"):
+        if not (ROOT / name).is_file():
+            p.append(f"missing {name}")
+    return p
+
+
 def check_a11y(page: Page) -> list[str]:
     p: list[str] = []
     prev = 0
@@ -224,9 +255,21 @@ def check_projects(text: str) -> list[str]:
     names = [x["name"] for x in d["featured"]]
     if not 5 <= len(names) <= 6:
         p.append(f"expected 5-6 featured projects, found {len(names)}")
-    old, new = sync_projects.render(ROOT / "index.html", {"projects": sync_projects.cards_html(d), "more": sync_projects.more_html(d)})
+    allnames = names + [x["name"] for x in d["directory"]]
+    if len(set(allnames)) != len(allnames):
+        p.append("a project is listed twice in data/projects.json")
+    cats = {c["id"] for c in d["categories"]}
+    for x in d["featured"] + d["directory"]:
+        if x["category"] not in cats:
+            p.append(f"{x['name']}: unknown category {x['category']!r}")
+    gh = sync_projects.load_gh()
+    if gh.get("repos"):
+        for n in allnames:
+            if n not in gh["repos"]:
+                p.append(f"{n} is not in data/github.json (not public, archived, or renamed?): run scripts/fetch_github.py")
+    old, new = sync_projects.render(ROOT / "index.html", sync_projects.index_regions(d))
     if old != new:
-        p.append("index.html project cards are out of date: run python3 scripts/sync_projects.py")
+        p.append("index.html generated blocks are out of date: run python3 scripts/sync_projects.py")
     for t in TOOLS:
         if t not in text:
             p.append(f"index.html does not mention {t}")
@@ -240,7 +283,7 @@ def check_readme(path: Path) -> list[str]:
     text = path.read_text(encoding="utf-8")
     p += check_banned(str(path), text)
     d = sync_projects.load()
-    known = {x["name"] for x in d["featured"]} | {x["name"] for x in d["more"]} | {"r3dg0d.github.io", OWNER}
+    known = {x["name"] for x in d["featured"]} | {x["name"] for x in d["directory"]} | {"r3dg0d.github.io", OWNER}
     for x in d["featured"]:
         if f"https://github.com/{OWNER}/{x['name']}" not in text:
             p.append(f"README is missing featured project {x['name']}")
@@ -296,6 +339,10 @@ def main() -> int:
             problems.append(f"no-JS age fallback says {shown} but the age is {expected}; update index.html")
 
     problems += check_metadata(page) + check_a11y(page) + check_links_policy(page.hrefs) + check_projects(text)
+    problems += check_assets(page)
+    nf = Page()
+    nf.feed((ROOT / "404.html").read_text(encoding="utf-8"))
+    problems += [f"404.html: {e}" for e in nf.errors] + check_assets(nf, "404.html")
     for name in TEXT_FILES:
         f = ROOT / name
         if f.is_file():

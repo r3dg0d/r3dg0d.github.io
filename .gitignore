@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+tests/screenshots/
+node_modules/

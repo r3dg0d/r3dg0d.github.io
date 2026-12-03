@@ -8,6 +8,9 @@ on:
   schedule:
     - cron: "17 6 * * 1"   # weekly: catches project links that have gone dead
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -17,9 +20,34 @@ jobs:
         with:
           repository: r3dg0d/r3dg0d
           path: profile
-      - name: Structure, metadata, accessibility and stale references
+      - name: Structure, metadata, accessibility, assets and stale references
         run: python3 scripts/check_site.py --readme profile/README.md
-      - name: Generated project blocks are up to date
+      - name: Generated blocks are up to date
         run: python3 scripts/sync_projects.py --check --readme profile/README.md
       - name: External links
         run: python3 scripts/check_site.py --links
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright, Chromium and axe-core
+        run: |
+          pip install playwright==1.*
+          python -m playwright install --with-deps chromium
+          npm install --no-save axe-core@4
+      - name: Browser tests (viewports, navigation, menu, filters, palette, keyboard, a11y, 404)
+        run: python tests/test_site.py
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: tests/screenshots/
+          retention-days: 14

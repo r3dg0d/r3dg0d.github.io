@@ -1,0 +1,40 @@
+name: Refresh GitHub data
+
+# Rebuilds data/github.json and the generated blocks in index.html from the public GitHub API,
+# then commits only if a repo actually changed. Visitors never call the API themselves.
+on:
+  schedule:
+    - cron: "41 5 * * 1"   # weekly
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch repository metadata
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # read-only use; never written to the site
+        run: python3 scripts/fetch_github.py --strict
+      - name: Render index.html
+        run: python3 scripts/sync_projects.py
+      - name: Validate
+        run: python3 scripts/check_site.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/github.json index.html; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/github.json index.html
+          git commit -m "data: refresh GitHub metadata"
+          git push
