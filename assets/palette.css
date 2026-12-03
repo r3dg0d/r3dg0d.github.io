@@ -1,0 +1,28 @@
+/* r3dg0d / iNiR night — from the iNiR (Quickshell) generated Material scheme. */
+:root {
+  --surface: #000000;
+  --surface-container-low: #0a0a0a;
+  --surface-container: #141414;
+  --surface-container-high: #1a1a1a;
+  --surface-container-highest: #292929;
+  --on-surface: #ededed;
+  --on-surface-variant: #a1a1a1;
+  --outline: #454545;
+  --outline-variant: #2e2e2e;
+  --primary: #3174c2;
+  --primary-container: #1b406c;
+  --secondary: #75a8dc;
+  --secondary-container: #122c4a;
+  --tertiary: #8c66ae;
+  --on-tertiary-container: #bb92d8;
+  --success: #599464;
+  --error: #c6676a;
+
+  --radius-panel: 22px;
+  --radius-island: 18px;
+  --radius-card: 13px;
+  --radius-button: 11px;
+
+  --ease-open: cubic-bezier(0.05, 0.7, 0.1, 1);   /* 220ms */
+  --ease-close: cubic-bezier(0.2, 0, 0, 1);       /* 160ms */
+}

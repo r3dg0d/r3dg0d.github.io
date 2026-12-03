@@ -1,0 +1,14 @@
+{
+  "name": "r3dg0d",
+  "short_name": "r3dg0d",
+  "description": "Open-source software, built SI-native on NixOS.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#030304",
+  "theme_color": "#030304",
+  "icons": [
+    {"src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any"},
+    {"src": "/icon-512.png", "type": "image/png", "sizes": "512x512"},
+    {"src": "/apple-touch-icon.png", "type": "image/png", "sizes": "180x180"}
+  ]
+}

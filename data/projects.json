@@ -1,51 +1,241 @@
 {
-  "_comment": "Single source of truth for featured projects. Verified against the GitHub API (public, not archived, README present) on 2026-10-26. After editing, run: python3 scripts/sync_projects.py",
+  "_comment": "Single source of truth for the project showcase. Every repo here was verified public, owned by r3dg0d, not archived and with a README on 2026-12-02. GitHub metadata (language, stars, releases, dates) comes from data/github.json, written by scripts/fetch_github.py. After editing either file, run: python3 scripts/sync_projects.py",
   "owner": "r3dg0d",
+  "categories": [
+    {
+      "id": "si",
+      "label": "Local SI"
+    },
+    {
+      "id": "linux",
+      "label": "Linux & desktop"
+    },
+    {
+      "id": "privacy",
+      "label": "Privacy & security"
+    },
+    {
+      "id": "dev",
+      "label": "Terminal & dev tools"
+    },
+    {
+      "id": "type",
+      "label": "Type design"
+    },
+    {
+      "id": "games",
+      "label": "Games & VR"
+    },
+    {
+      "id": "experimental",
+      "label": "Experimental"
+    }
+  ],
   "featured": [
     {
       "name": "aetherra",
-      "category": "Space",
-      "tags": ["TypeScript", "Next.js", "Three.js", "CesiumJS"],
+      "category": "experimental",
+      "tags": [
+        "TypeScript",
+        "Next.js",
+        "Three.js",
+        "CesiumJS"
+      ],
       "description": "A planetarium, Earth globe, satellite tracker, flight tracker, launch mission control and spacecraft simulator in one browser tab. Every value is labeled live, delayed, predicted or simulated, so nothing is faked."
     },
     {
       "name": "stream-able",
-      "category": "Game tools",
-      "tags": ["Java", "Minecraft", "Fabric"],
+      "category": "games",
+      "tags": [
+        "Java",
+        "Minecraft",
+        "Fabric"
+      ],
       "description": "An OBS-like recording, livestreaming and multistreaming studio that runs inside Minecraft, with interactive Chromium browser sources composited over gameplay."
     },
     {
       "name": "blurcam",
-      "category": "Privacy",
-      "tags": ["C++", "Linux", "Virtual camera"],
+      "category": "privacy",
+      "tags": [
+        "C++",
+        "Linux",
+        "Virtual camera"
+      ],
       "description": "A native C++20 Linux CLI that blurs, pixelates or distorts faces locally. No accounts, cloud inference or telemetry."
     },
     {
       "name": "ghostfx",
-      "category": "Terminal",
-      "tags": ["GLSL", "Ghostty", "NixOS"],
+      "category": "dev",
+      "tags": [
+        "GLSL",
+        "Ghostty",
+        "NixOS"
+      ],
       "description": "250+ original animated GLSL shaders for the Ghostty terminal, with a CLI that installs them safely and a Home Manager module."
     },
     {
       "name": "ai-media-cli",
-      "category": "Local SI tooling",
-      "tags": ["Python", "Local-first", "MCP"],
+      "category": "si",
+      "tags": [
+        "Python",
+        "Local-first",
+        "MCP"
+      ],
       "description": "A local-first media CLI suite: Qwen image generation and editing, a 3D asset pipeline, video jobs and music generation. Model weights are not bundled."
     },
     {
       "name": "dotfiles",
-      "category": "NixOS",
-      "tags": ["NixOS", "niri", "iNiR"],
+      "category": "linux",
+      "tags": [
+        "NixOS",
+        "niri",
+        "iNiR"
+      ],
       "description": "A clean, modern NixOS desktop: niri and the iNiR shell, fully declarative with flakes and Home Manager, with NiriCapture for screenshots and recording."
     }
   ],
-  "more": [
-    {"name": "nixpresence", "description": "NixOS-friendly VRChat OSC chatbox with an optional Discord Rich Presence daemon."},
-    {"name": "NiriCapture", "description": "Native Wayland screenshots, annotation and recording for niri (a HyprCapture port)."},
-    {"name": "opsec-check", "description": "Read-only privacy and OPSEC audit CLI for Linux."},
-    {"name": "vmtools", "description": "NixOS-friendly VM CLI suite (QEMU/KVM, Docker-Android)."},
-    {"name": "matrix", "description": "Realtime Matrix-style digital rain for the terminal."},
-    {"name": "KeystrokeNoise", "description": "Mechanical keyboard and mouse click sounds for Linux."},
-    {"name": "nulltype-font", "description": "An original chamfered monospace font under the OFL."}
-  ]
+  "directory": [
+    {
+      "name": "NiriCapture",
+      "category": "linux",
+      "description": "Native Wayland screenshots, annotation and recording for niri (a HyprCapture port)."
+    },
+    {
+      "name": "nixos-installer",
+      "category": "linux",
+      "description": "Curl-able NixOS installer: niri, SDDM, PipeWire and NetworkManager, then my open-source tools on first boot."
+    },
+    {
+      "name": "KeystrokeNoise",
+      "category": "linux",
+      "description": "Mechanical keyboard and mouse click sounds for Linux."
+    },
+    {
+      "name": "nixpresence",
+      "category": "games",
+      "description": "NixOS-friendly VRChat OSC chatbox with an optional Discord Rich Presence daemon."
+    },
+    {
+      "name": "prompt2music",
+      "category": "si",
+      "description": "Prompts and lyrics to music on your own hardware with open-weight models; a CLI and an MCP server."
+    },
+    {
+      "name": "vmtools",
+      "category": "dev",
+      "description": "NixOS-friendly VM CLI suite (QEMU/KVM, Docker-Android)."
+    },
+    {
+      "name": "matrix",
+      "category": "dev",
+      "description": "Realtime Matrix-style digital rain for the terminal."
+    },
+    {
+      "name": "privsec-tools",
+      "category": "privacy",
+      "description": "Index and Nix package set for the Linux privacy and OPSEC CLI toolkit below."
+    },
+    {
+      "name": "opsec-check",
+      "category": "privacy",
+      "description": "Read-only privacy and OPSEC audit CLI for Linux."
+    },
+    {
+      "name": "dnscheck",
+      "category": "privacy",
+      "description": "DNS privacy analyzer: resolv.conf, systemd-resolved, NetworkManager and Mullvad."
+    },
+    {
+      "name": "browserprivacy",
+      "category": "privacy",
+      "description": "Read-only browser privacy audit for Chromium and Firefox on Linux."
+    },
+    {
+      "name": "metaclean",
+      "category": "privacy",
+      "description": "File metadata inspector and scrubber (EXIF, GPS, Office, media)."
+    },
+    {
+      "name": "macrandom",
+      "category": "privacy",
+      "description": "MAC-address randomizer with NetworkManager awareness."
+    },
+    {
+      "name": "netidentity",
+      "category": "privacy",
+      "description": "Local network identity snapshot and diff tool."
+    },
+    {
+      "name": "fileshred",
+      "category": "privacy",
+      "description": "Secure-delete utility that explains SSD, CoW and TRIM limitations honestly."
+    },
+    {
+      "name": "mullvadctl",
+      "category": "privacy",
+      "description": "Companion CLI for Mullvad VPN: status, relay helpers and checks."
+    },
+    {
+      "name": "nulltype-font",
+      "category": "type",
+      "description": "An original chamfered monospace font for code and terminals, under the OFL."
+    },
+    {
+      "name": "zerodot-font",
+      "category": "type",
+      "description": "An original 5×7 dot-matrix display family in 9 weights plus italics."
+    },
+    {
+      "name": "cellforge-font",
+      "category": "type",
+      "description": "An original pixel-grid type family in 9 weights with pixel-step italics."
+    },
+    {
+      "name": "alien-glyphs",
+      "category": "type",
+      "description": "A thin, angular, segmented sci-fi display font built with fontTools."
+    }
+  ],
+  "setup": {
+    "source": "https://github.com/r3dg0d/dotfiles",
+    "screenshot": {
+      "src": "/assets/img/desktop.webp",
+      "width": 1600,
+      "height": 670,
+      "alt": "The niri desktop with the iNiR shell: a slim top bar with workspaces, clock and tray, a large desktop clock at the top right and a small dock at the bottom, over a dark blue night-city wallpaper.",
+      "caption": "iNiR's Material panel family on niri at 3440×1440, scaled down. The now-playing title in the bar is blurred. Wallpaper from Wallhaven, not mine."
+    },
+    "stack": [
+      {
+        "label": "OS",
+        "value": "NixOS 26.11",
+        "note": "flake, pinned nixpkgs"
+      },
+      {
+        "label": "Compositor",
+        "value": "niri 26.04",
+        "note": "scrollable tiling, modular config.d"
+      },
+      {
+        "label": "Shell",
+        "value": "iNiR",
+        "note": "Quickshell: bar, overview, launcher, lock, OSDs"
+      },
+      {
+        "label": "Home",
+        "value": "Home Manager",
+        "note": "declarative user config"
+      },
+      {
+        "label": "Terminal",
+        "value": "Ghostty",
+        "note": "JetBrains Mono, ghostfx shaders"
+      },
+      {
+        "label": "Capture",
+        "value": "NiriCapture",
+        "note": "screenshots, annotation, recording"
+      }
+    ]
+  }
 }
