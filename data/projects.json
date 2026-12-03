@@ -3,6 +3,12 @@
   "owner": "r3dg0d",
   "featured": [
     {
+      "name": "aetherra",
+      "category": "Space",
+      "tags": ["TypeScript", "Next.js", "Three.js", "CesiumJS"],
+      "description": "A planetarium, Earth globe, satellite tracker, flight tracker, launch mission control and spacecraft simulator in one browser tab. Every value is labeled live, delayed, predicted or simulated, so nothing is faked."
+    },
+    {
       "name": "stream-able",
       "category": "Game tools",
       "tags": ["Java", "Minecraft", "Fabric"],
@@ -27,12 +33,6 @@
       "description": "A local-first media CLI suite: Qwen image generation and editing, a 3D asset pipeline, video jobs and music generation. Model weights are not bundled."
     },
     {
-      "name": "nixpresence",
-      "category": "Linux",
-      "tags": ["Rust", "VRChat", "NixOS"],
-      "description": "A NixOS-friendly VRChat OSC chatbox compositor with an optional Discord Rich Presence daemon."
-    },
-    {
       "name": "dotfiles",
       "category": "NixOS",
       "tags": ["NixOS", "niri", "iNiR"],
@@ -40,6 +40,7 @@
     }
   ],
   "more": [
+    {"name": "nixpresence", "description": "NixOS-friendly VRChat OSC chatbox with an optional Discord Rich Presence daemon."},
     {"name": "NiriCapture", "description": "Native Wayland screenshots, annotation and recording for niri (a HyprCapture port)."},
     {"name": "opsec-check", "description": "Read-only privacy and OPSEC audit CLI for Linux."},
     {"name": "vmtools", "description": "NixOS-friendly VM CLI suite (QEMU/KVM, Docker-Android)."},
