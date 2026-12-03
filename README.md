@@ -48,6 +48,7 @@ python3 scripts/check_site.py                              # structure, metadata
 python3 scripts/check_site.py --links                      # also fetch every external link (network)
 python3 scripts/check_site.py --readme ../r3dg0d/README.md # also check the profile README for parity
 python3 tests/test_site.py                                 # Playwright: viewports, menu, filters, palette, a11y, screenshots
+python3 tests/scroll_perf.py                               # frame timing while scrolling (3440, 1440, 390px; 4x CPU throttle)
 ```
 
 On NixOS the Playwright tests run with:
