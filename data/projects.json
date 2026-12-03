@@ -35,11 +35,12 @@
     {
       "name": "dotfiles",
       "category": "NixOS",
-      "tags": ["NixOS", "niri", "Rice"],
-      "description": "A deep-space niri desktop for NixOS: palette-driven configs, an SDDM theme and a procedural nebula wallpaper."
+      "tags": ["NixOS", "niri", "iNiR"],
+      "description": "A clean, modern NixOS desktop: niri and the iNiR shell, fully declarative with flakes and Home Manager, with NiriCapture for screenshots and recording."
     }
   ],
   "more": [
+    {"name": "NiriCapture", "description": "Native Wayland screenshots, annotation and recording for niri (a HyprCapture port)."},
     {"name": "opsec-check", "description": "Read-only privacy and OPSEC audit CLI for Linux."},
     {"name": "vmtools", "description": "NixOS-friendly VM CLI suite (QEMU/KVM, Docker-Android)."},
     {"name": "matrix", "description": "Realtime Matrix-style digital rain for the terminal."},
