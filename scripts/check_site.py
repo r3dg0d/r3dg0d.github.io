@@ -32,6 +32,8 @@ BANNED = {
     "deleted repo MatrixShot": r"matrix[-_ ]?shot",
     "deleted repo vanillaamericamc": r"vanilla[-_ ]?america(?:n)?[-_ ]?mc",
     "deleted repo matrix-sddm-theme": r"matrix[-_ ]sddm[-_ ]theme",
+    "deleted repo ThemerUltimate": r"themer[-_ ]?ultimate",
+    "deleted repo godot-si": r"godot[-_ ]si\b",
     "retired GitHub org business-forge": r"business[-_ ]?forge",
     "C++ preference claim": r"(?:favou?rite\s+(?:programming\s+)?language|mostly\s+c\+\+|primarily\s+a\s+c\+\+|c\+\+\s+(?:is\s+)?(?:old\s+and\s+proven|my\s+favou?rite)|c\+\+\s*[—-]+\s*favou?rite)",
     "old standalone xAI branding": r"\bxAI\b",
