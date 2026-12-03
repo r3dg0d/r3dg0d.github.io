@@ -1,0 +1,31 @@
+{
+  "name": "r3dg0d / iNiR night",
+  "source": "iNiR (Quickshell) generated Material scheme on the r3dg0d NixOS desktop",
+  "mode": "dark",
+  "colors": {
+    "surface": "#000000",
+    "surface_container_low": "#0a0a0a",
+    "surface_container": "#141414",
+    "surface_container_high": "#1a1a1a",
+    "surface_container_highest": "#292929",
+    "on_surface": "#ededed",
+    "on_surface_variant": "#a1a1a1",
+    "outline": "#454545",
+    "outline_variant": "#2e2e2e",
+    "primary": "#3174c2",
+    "primary_container": "#1b406c",
+    "secondary": "#75a8dc",
+    "secondary_container": "#122c4a",
+    "tertiary": "#8c66ae",
+    "on_tertiary_container": "#bb92d8",
+    "success": "#599464",
+    "error": "#c6676a"
+  },
+  "radii_px": {"panel": 22, "island": 18, "card": 13, "button": 11},
+  "motion": {
+    "open": "220ms cubic-bezier(0.05, 0.7, 0.1, 1)",
+    "close": "160ms cubic-bezier(0.2, 0, 0, 1)",
+    "hover": "110ms"
+  },
+  "fonts": {"sans": "Google Sans Flex", "display": "Space Grotesk", "mono": "JetBrains Mono"}
+}
