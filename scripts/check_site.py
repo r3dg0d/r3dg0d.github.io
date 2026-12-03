@@ -283,7 +283,7 @@ def check_readme(path: Path) -> list[str]:
     text = path.read_text(encoding="utf-8")
     p += check_banned(str(path), text)
     d = sync_projects.load()
-    known = {x["name"] for x in d["featured"]} | {x["name"] for x in d["directory"]} | {"r3dg0d.github.io", OWNER}
+    known = {x["name"] for x in d["featured"]} | {x["name"] for x in d["directory"]} | {"r3dg0d.github.io", "github-stats", OWNER}
     for x in d["featured"]:
         if f"https://github.com/{OWNER}/{x['name']}" not in text:
             p.append(f"README is missing featured project {x['name']}")
