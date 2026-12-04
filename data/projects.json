@@ -41,7 +41,12 @@
         "Three.js",
         "CesiumJS"
       ],
-      "description": "A planetarium, Earth globe, satellite tracker, flight tracker, launch mission control and spacecraft simulator in one browser tab. Every value is labeled live, delayed, predicted or simulated, so nothing is faked."
+      "description": "A planetarium, Earth globe, satellite tracker, flight tracker, launch mission control and spacecraft simulator in one browser tab. Every value is labeled live, delayed, predicted or simulated, so nothing is faked.",
+      "highlights": [
+        "Eight modes: planetarium, Earth globe, satellites, flights, launches and an ascent simulator",
+        "5,044 catalog stars and all 88 constellations, satellites on real SGP4 orbits",
+        "A rocket simulator on RK4 physics whose autopilot genuinely reaches orbit"
+      ]
     },
     {
       "name": "stream-able",
@@ -51,7 +56,12 @@
         "Minecraft",
         "Fabric"
       ],
-      "description": "An OBS-like recording, livestreaming and multistreaming studio that runs inside Minecraft, with interactive Chromium browser sources composited over gameplay."
+      "description": "An OBS-like recording, livestreaming and multistreaming studio that runs inside Minecraft, with interactive Chromium browser sources composited over gameplay.",
+      "highlights": [
+        "Record, stream and multistream to Twitch, YouTube, Kick or any RTMP(S) endpoint",
+        "Replay buffer with automatic clips of deaths, kills and advancements",
+        "Hardware encoding: NVENC, Quick Sync, AMF and VA-API"
+      ]
     },
     {
       "name": "blurcam",
@@ -61,7 +71,12 @@
         "Linux",
         "Virtual camera"
       ],
-      "description": "A native C++20 Linux CLI that blurs, pixelates or distorts faces locally. No accounts, cloud inference or telemetry."
+      "description": "A native C++20 Linux CLI that blurs, pixelates or distorts faces locally. No accounts, cloud inference or telemetry.",
+      "highlights": [
+        "YuNet face detection with optical-flow tracking between frames",
+        "Live webcam preview and a v4l2loopback virtual camera for calls",
+        "Runs fully offline: no accounts, cloud inference or telemetry"
+      ]
     },
     {
       "name": "ghostfx",
@@ -71,7 +86,12 @@
         "Ghostty",
         "NixOS"
       ],
-      "description": "250+ original animated GLSL shaders for the Ghostty terminal, with a CLI that installs them safely and a Home Manager module."
+      "description": "250+ original animated GLSL shaders for the Ghostty terminal, with a CLI that installs them safely and a Home Manager module.",
+      "highlights": [
+        "253 original shaders in 18 categories, no textures",
+        "Text stays readable: contrast is measured for every shader",
+        "Safe installs that back up your config and can roll back"
+      ]
     },
     {
       "name": "ai-media-cli",
@@ -81,7 +101,12 @@
         "Local-first",
         "MCP"
       ],
-      "description": "A local-first media CLI suite: Qwen image generation and editing, a 3D asset pipeline, video jobs and music generation. Model weights are not bundled."
+      "description": "A local-first media CLI suite: Qwen image generation and editing, a 3D asset pipeline, video jobs and music generation. Model weights are not bundled.",
+      "highlights": [
+        "Qwen-Image text-to-image and image editing",
+        "Music generation with ACE-Step, Stable Audio and MusicGen, plus an MCP server",
+        "A multi-stage TRELLIS.2 3D asset pipeline"
+      ]
     },
     {
       "name": "dotfiles",
@@ -91,7 +116,12 @@
         "niri",
         "iNiR"
       ],
-      "description": "A clean, modern NixOS desktop: niri and the iNiR shell, fully declarative with flakes and Home Manager, with NiriCapture for screenshots and recording."
+      "description": "A clean, modern NixOS desktop: niri and the iNiR shell, fully declarative with flakes and Home Manager, with NiriCapture for screenshots and recording.",
+      "highlights": [
+        "One flake builds the whole workstation, with every input pinned",
+        "niri and the iNiR shell, with NiriCapture and a NixOS Updates widget",
+        "Hardware config sanitised; secrets live outside git"
+      ]
     }
   ],
   "directory": [

@@ -86,6 +86,8 @@ def cards_html(d: dict, gh: dict | None = None) -> str:
     for i, p in enumerate(d["featured"]):
         meta = gh["repos"].get(p["name"], {})
         tags = "".join(f"<li>{e(t)}</li>" for t in p["tags"])
+        hl = "".join(f'<li>{icon("check")}{e(h)}</li>' for h in p.get("highlights", []))
+        hl_html = f'              <ul class="highlights" aria-label="Highlights">{hl}</ul>\n' if hl else ""
         rel = meta.get("release")
         extra = []
         if rel:
@@ -98,11 +100,12 @@ def cards_html(d: dict, gh: dict | None = None) -> str:
         links = f'\n                <div class="project-links">{"".join(extra)}</div>' if extra else ""
         fx = facts(meta)
         out.append(
-            f'            <li class="project{" project-lead" if i == 0 else ""}" data-cat="{e(p["category"])}">\n'
+            f'            <li class="project{" project-lead" if i == 0 else ""}" id="p-{e(p["name"])}" data-cat="{e(p["category"])}">\n'
             f'              <div class="project-head"><span class="cat">{e(labels[p["category"]])}</span>{icon("arrow-up-right", "i go")}</div>\n'
             f'              <h3><a class="name" href="{url(d["owner"], p["name"])}">{e(p["name"])}'
             '<span class="visually-hidden"> on GitHub</span></a></h3>\n'
             f'              <p class="desc">{e(p["description"])}</p>\n'
+            + hl_html +
             f'              <ul class="tags" aria-label="Technologies">{tags}</ul>\n'
             f'              <div class="project-foot">\n'
             f'                <ul class="facts" aria-label="Repository facts">{fx}</ul>{links}\n'
@@ -244,10 +247,16 @@ def splice(text: str, key: str, body: str, indent: str = "          ", inline: b
     return pat.sub(lambda _m: f"{start}{sep}{body}{sep}{'' if inline else indent}{end}", text, count=1)
 
 
+def herostrip_html(d: dict) -> str:
+    links = "".join(f'<li><a href="#p-{e(p["name"])}">{e(p["name"])}</a></li>' for p in d["featured"])
+    return f'            <ul class="strip-list" aria-label="Featured projects">{links}</ul>'
+
+
 def index_regions(d: dict) -> dict:
     gh = load_gh()
     return {
         "projects": (cards_html(d, gh), "          "),
+        "herostrip": (herostrip_html(d), "            "),
         "directory": (directory_html(d, gh), "          "),
         "filters": (filters_html(d), "            "),
         "widgets": (widgets_html(d, gh), "          "),

@@ -15,7 +15,7 @@
     <link rel="manifest" href="/site.webmanifest">
     <link rel="preload" href="/assets/fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css?v=5">
+    <link rel="stylesheet" href="/assets/css/site.css?v=6">
     <style>/* langcss:start */.seg-0{flex:11 1 0} .seg-1{flex:7 1 0} .seg-2{flex:2 1 0} .seg-3{flex:2 1 0} .seg-4{flex:1 1 0} .seg-5{flex:3 1 0}/* langcss:end */</style>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="r3dg0d">
@@ -110,8 +110,8 @@
           <nav class="nav" aria-label="Sections">
             <span class="nav-indicator" aria-hidden="true"></span>
             <a href="#home"><span class="n" aria-hidden="true">1</span>Home</a>
-            <a href="#about"><span class="n" aria-hidden="true">2</span>About</a>
-            <a href="#projects"><span class="n" aria-hidden="true">3</span>Projects</a>
+            <a href="#projects"><span class="n" aria-hidden="true">2</span>Projects</a>
+            <a href="#about"><span class="n" aria-hidden="true">3</span>About</a>
             <a href="#setup"><span class="n" aria-hidden="true">4</span>Setup</a>
             <a href="#contact"><span class="n" aria-hidden="true">5</span>Contact</a>
           </nav>
@@ -123,8 +123,8 @@
         </div>
         <div class="menu-sheet" id="menu" hidden>
           <a href="#home"><span class="n" aria-hidden="true">1</span>Home</a>
-          <a href="#about"><span class="n" aria-hidden="true">2</span>About</a>
-          <a href="#projects"><span class="n" aria-hidden="true">3</span>Projects</a>
+          <a href="#projects"><span class="n" aria-hidden="true">2</span>Projects</a>
+          <a href="#about"><span class="n" aria-hidden="true">3</span>About</a>
           <a href="#setup"><span class="n" aria-hidden="true">4</span>Setup</a>
           <a href="#contact"><span class="n" aria-hidden="true">5</span>Contact</a>
         </div>
@@ -144,9 +144,12 @@
               <a class="btn" href="https://github.com/r3dg0d"><svg class="i"><use href="#i-github"/></svg>GitHub profile</a>
             </div>
           </div>
-          <ul class="interests" aria-label="Areas of interest">
-            <li>local SI</li><li>linux</li><li>systems</li><li>privacy</li><li>dev tools</li><li>desktop ricing</li><li>type design</li><li>experiments</li>
-          </ul>
+          <div class="strip">
+            <p class="strip-label">featured</p>
+            <!-- herostrip:start -->
+            <ul class="strip-list" aria-label="Featured projects"><li><a href="#p-aetherra">aetherra</a></li><li><a href="#p-stream-able">stream-able</a></li><li><a href="#p-blurcam">blurcam</a></li><li><a href="#p-ghostfx">ghostfx</a></li><li><a href="#p-ai-media-cli">ai-media-cli</a></li><li><a href="#p-dotfiles">dotfiles</a></li></ul>
+            <!-- herostrip:end -->
+          </div>
         </div>
         <ul class="widgets reveal" aria-label="GitHub at a glance">
           <!-- widgets:start -->
@@ -173,114 +176,70 @@
         </ul>
       </section>
 
-      <section id="about" class="section" aria-labelledby="about-title">
-        <div class="section-head">
-          <h2 class="section-title" id="about-title"><span class="ws" aria-hidden="true">2</span>About</h2>
-        </div>
-        <div class="bento">
-          <article class="panel span-7 reveal" aria-labelledby="whoami">
-            <h3 class="panel-label" id="whoami"><svg class="i"><use href="#i-user"/></svg>whoami</h3>
-            <div class="prose">
-              <p>I’m r3dg0d, a <span id="age" data-birthday="2002-06-27">24</span>-year-old open-source software creator passionate about <strong>SI (Super-intelligence)</strong>, Linux, privacy, and emerging technology.</p>
-              <p>I run <strong>NixOS</strong>, experiment with new technology, and believe in building software that people can freely use, inspect, modify, and improve. I also have experience in the <strong>PS5 homebrew scene</strong> and in <strong>game modding</strong>.</p>
-              <p>This site shares its design language with my desktop: the colours, corner radii, glass and motion timings come straight from my <a href="#setup">niri and iNiR setup</a>.</p>
-            </div>
-          </article>
-          <article class="panel span-5 reveal" aria-labelledby="interests-title">
-            <h3 class="panel-label" id="interests-title"><svg class="i"><use href="#i-sparkles"/></svg>What I work on</h3>
-            <ul class="interest-grid">
-              <li><svg class="i"><use href="#i-cpu"/></svg>Local SI tooling</li>
-              <li><svg class="i"><use href="#i-monitor"/></svg>Linux desktop</li>
-              <li><svg class="i"><use href="#i-shield"/></svg>Privacy &amp; security</li>
-              <li><svg class="i"><use href="#i-terminal"/></svg>Developer utilities</li>
-              <li><svg class="i"><use href="#i-code"/></svg>Systems programming</li>
-              <li><svg class="i"><use href="#i-type"/></svg>Type design</li>
-              <li><svg class="i"><use href="#i-gamepad"/></svg>Game modding</li>
-              <li><svg class="i"><use href="#i-sparkles"/></svg>Experiments</li>
-            </ul>
-          </article>
-          <article class="panel span-12 reveal" aria-labelledby="workflow-title">
-            <h3 class="panel-label" id="workflow-title"><svg class="i"><use href="#i-git-branch"/></svg>SI-native workflow</h3>
-            <div class="prose"><p>SI-native means coding agents are part of the everyday toolchain, like a compiler or an editor. I use them to brainstorm, plan architecture, prototype, implement, debug, refactor, optimize, test, and write documentation.</p></div>
-            <ol class="flow" aria-label="Development workflow">
-              <li><span class="step">01</span><strong>Idea</strong>A feature, tool, or experiment worth building.</li>
-              <li><span class="step">02</span><strong>Architecture</strong>Specs and technical direction, planned with agents.</li>
-              <li><span class="step">03</span><strong>Implementation</strong>Agents write and refactor code under my direction.</li>
-              <li><span class="step">04</span><strong>Testing</strong>Tests, running the real thing, and reviewing the diffs.</li>
-              <li><span class="step">05</span><strong>Iteration</strong>Fix, refine, repeat.</li>
-              <li><span class="step">06</span><strong>Open source</strong>Published on GitHub for anyone to use and improve.</li>
-            </ol>
-            <ul class="tool-row" aria-label="SI coding tools">
-              <li class="k">tools</li>
-              <li>Claude Code</li><li>ChatGPT Codex</li><li>Gemini</li><li>SpaceXSI Grok Bot</li><li>Cursor</li>
-            </ul>
-            <div class="split">
-              <div class="inset"><h4>What I do</h4><p>Ideas, technical direction, feature specifications, agent orchestration, testing, review, and iteration.</p></div>
-              <div class="inset"><h4>What the agents do</h4><p>Much of the implementation: prototypes, code, debugging, refactors, performance work, and docs. Not every line is typed by me.</p></div>
-            </div>
-            <p class="fineprint">These are tools I use, not sponsors. Product names belong to their owners, and mentioning them implies no affiliation or endorsement.</p>
-          </article>
-        </div>
-      </section>
-
       <section id="projects" class="section" aria-labelledby="projects-title">
         <div class="section-head">
-          <h2 class="section-title" id="projects-title"><span class="ws" aria-hidden="true">3</span>Projects</h2>
+          <h2 class="section-title" id="projects-title"><span class="ws" aria-hidden="true">2</span>Projects</h2>
           <p class="section-sub">Featured work first, then every public project worth a look, newest push first.</p>
         </div>
         <ul class="projects" aria-label="Featured projects">
           <!-- projects:start -->
-            <li class="project project-lead" data-cat="experimental">
+            <li class="project project-lead" id="p-aetherra" data-cat="experimental">
               <div class="project-head"><span class="cat">Experimental</span><svg class="i go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></div>
               <h3><a class="name" href="https://github.com/r3dg0d/aetherra">aetherra<span class="visually-hidden"> on GitHub</span></a></h3>
               <p class="desc">A planetarium, Earth globe, satellite tracker, flight tracker, launch mission control and spacecraft simulator in one browser tab. Every value is labeled live, delayed, predicted or simulated, so nothing is faked.</p>
+              <ul class="highlights" aria-label="Highlights"><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Eight modes: planetarium, Earth globe, satellites, flights, launches and an ascent simulator</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>5,044 catalog stars and all 88 constellations, satellites on real SGP4 orbits</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>A rocket simulator on RK4 physics whose autopilot genuinely reaches orbit</li></ul>
               <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>Next.js</li><li>Three.js</li><li>CesiumJS</li></ul>
               <div class="project-foot">
                 <ul class="facts" aria-label="Repository facts"><li><span class="lang-dot" aria-hidden="true"></span>TypeScript</li><li><span class="visually-hidden">Last push: </span><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><time datetime="2026-10-28">Oct 28, 2026</time></li></ul>
               </div>
             </li>
-            <li class="project" data-cat="games">
+            <li class="project" id="p-stream-able" data-cat="games">
               <div class="project-head"><span class="cat">Games &amp; VR</span><svg class="i go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></div>
               <h3><a class="name" href="https://github.com/r3dg0d/stream-able">stream-able<span class="visually-hidden"> on GitHub</span></a></h3>
               <p class="desc">An OBS-like recording, livestreaming and multistreaming studio that runs inside Minecraft, with interactive Chromium browser sources composited over gameplay.</p>
+              <ul class="highlights" aria-label="Highlights"><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Record, stream and multistream to Twitch, YouTube, Kick or any RTMP(S) endpoint</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Replay buffer with automatic clips of deaths, kills and advancements</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Hardware encoding: NVENC, Quick Sync, AMF and VA-API</li></ul>
               <ul class="tags" aria-label="Technologies"><li>Java</li><li>Minecraft</li><li>Fabric</li></ul>
               <div class="project-foot">
                 <ul class="facts" aria-label="Repository facts"><li><span class="lang-dot" aria-hidden="true"></span>Java</li><li><span class="visually-hidden">Last push: </span><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><time datetime="2026-10-03">Oct 3, 2026</time></li></ul>
                 <div class="project-links"><a class="pill-link" href="https://github.com/r3dg0d/stream-able/releases/tag/v1.4.2"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>v1.4.2<span class="visually-hidden"> release of stream-able</span></a></div>
               </div>
             </li>
-            <li class="project" data-cat="privacy">
+            <li class="project" id="p-blurcam" data-cat="privacy">
               <div class="project-head"><span class="cat">Privacy &amp; security</span><svg class="i go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></div>
               <h3><a class="name" href="https://github.com/r3dg0d/blurcam">blurcam<span class="visually-hidden"> on GitHub</span></a></h3>
               <p class="desc">A native C++20 Linux CLI that blurs, pixelates or distorts faces locally. No accounts, cloud inference or telemetry.</p>
+              <ul class="highlights" aria-label="Highlights"><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>YuNet face detection with optical-flow tracking between frames</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Live webcam preview and a v4l2loopback virtual camera for calls</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Runs fully offline: no accounts, cloud inference or telemetry</li></ul>
               <ul class="tags" aria-label="Technologies"><li>C++</li><li>Linux</li><li>Virtual camera</li></ul>
               <div class="project-foot">
                 <ul class="facts" aria-label="Repository facts"><li><span class="lang-dot" aria-hidden="true"></span>C++</li><li><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">Stars: </span>3</li><li><span class="visually-hidden">Last push: </span><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><time datetime="2026-11-18">Nov 18, 2026</time></li></ul>
                 <div class="project-links"><a class="pill-link" href="https://github.com/r3dg0d/blurcam/releases/tag/v0.2.0"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>v0.2.0<span class="visually-hidden"> release of blurcam</span></a></div>
               </div>
             </li>
-            <li class="project" data-cat="dev">
+            <li class="project" id="p-ghostfx" data-cat="dev">
               <div class="project-head"><span class="cat">Terminal &amp; dev tools</span><svg class="i go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></div>
               <h3><a class="name" href="https://github.com/r3dg0d/ghostfx">ghostfx<span class="visually-hidden"> on GitHub</span></a></h3>
               <p class="desc">250+ original animated GLSL shaders for the Ghostty terminal, with a CLI that installs them safely and a Home Manager module.</p>
+              <ul class="highlights" aria-label="Highlights"><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>253 original shaders in 18 categories, no textures</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Text stays readable: contrast is measured for every shader</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Safe installs that back up your config and can roll back</li></ul>
               <ul class="tags" aria-label="Technologies"><li>GLSL</li><li>Ghostty</li><li>NixOS</li></ul>
               <div class="project-foot">
                 <ul class="facts" aria-label="Repository facts"><li><span class="lang-dot" aria-hidden="true"></span>GLSL</li><li><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">Stars: </span>1</li><li><span class="visually-hidden">Last push: </span><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><time datetime="2026-12-01">Dec 1, 2026</time></li></ul>
               </div>
             </li>
-            <li class="project" data-cat="si">
+            <li class="project" id="p-ai-media-cli" data-cat="si">
               <div class="project-head"><span class="cat">Local SI</span><svg class="i go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></div>
               <h3><a class="name" href="https://github.com/r3dg0d/ai-media-cli">ai-media-cli<span class="visually-hidden"> on GitHub</span></a></h3>
               <p class="desc">A local-first media CLI suite: Qwen image generation and editing, a 3D asset pipeline, video jobs and music generation. Model weights are not bundled.</p>
+              <ul class="highlights" aria-label="Highlights"><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Qwen-Image text-to-image and image editing</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Music generation with ACE-Step, Stable Audio and MusicGen, plus an MCP server</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>A multi-stage TRELLIS.2 3D asset pipeline</li></ul>
               <ul class="tags" aria-label="Technologies"><li>Python</li><li>Local-first</li><li>MCP</li></ul>
               <div class="project-foot">
                 <ul class="facts" aria-label="Repository facts"><li><span class="lang-dot" aria-hidden="true"></span>Python</li><li><span class="visually-hidden">Last push: </span><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><time datetime="2026-11-13">Nov 13, 2026</time></li></ul>
               </div>
             </li>
-            <li class="project" data-cat="linux">
+            <li class="project" id="p-dotfiles" data-cat="linux">
               <div class="project-head"><span class="cat">Linux &amp; desktop</span><svg class="i go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></div>
               <h3><a class="name" href="https://github.com/r3dg0d/dotfiles">dotfiles<span class="visually-hidden"> on GitHub</span></a></h3>
               <p class="desc">A clean, modern NixOS desktop: niri and the iNiR shell, fully declarative with flakes and Home Manager, with NiriCapture for screenshots and recording.</p>
+              <ul class="highlights" aria-label="Highlights"><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>One flake builds the whole workstation, with every input pinned</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>niri and the iNiR shell, with NiriCapture and a NixOS Updates widget</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Hardware config sanitised; secrets live outside git</li></ul>
               <ul class="tags" aria-label="Technologies"><li>NixOS</li><li>niri</li><li>iNiR</li></ul>
               <div class="project-foot">
                 <ul class="facts" aria-label="Repository facts"><li><span class="lang-dot" aria-hidden="true"></span>Nix</li><li><span class="visually-hidden">Last push: </span><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><time datetime="2026-12-03">Dec 3, 2026</time></li></ul>
@@ -288,6 +247,8 @@
             </li>
           <!-- projects:end -->
         </ul>
+
+        <p class="how reveal"><span class="how-ico"><svg class="i"><use href="#i-git-branch"/></svg></span><span><strong>How these get built:</strong> SI-native. I set the direction and write the specs, coding agents do much of the implementation, and I test the real thing and review every diff before it ships. <a class="link" href="#workflow">See the workflow</a></span></p>
 
         <div class="panel directory reveal" id="directory">
           <div class="dir-head">
@@ -449,6 +410,56 @@
             <p id="dir-count" aria-live="polite"></p>
             <p>Everything public is on my <a class="link" href="https://github.com/r3dg0d?tab=repositories">repositories page</a>.</p>
           </div>
+        </div>
+      </section>
+
+      <section id="about" class="section" aria-labelledby="about-title">
+        <div class="section-head">
+          <h2 class="section-title" id="about-title"><span class="ws" aria-hidden="true">3</span>About</h2>
+        </div>
+        <div class="bento">
+          <article class="panel span-7 reveal" aria-labelledby="whoami">
+            <h3 class="panel-label" id="whoami"><svg class="i"><use href="#i-user"/></svg>whoami</h3>
+            <div class="prose">
+              <p>I’m r3dg0d, a <span id="age" data-birthday="2002-06-27">24</span>-year-old open-source software creator passionate about <strong>SI (Super-intelligence)</strong>, Linux, privacy, and emerging technology.</p>
+              <p>I run <strong>NixOS</strong>, experiment with new technology, and believe in building software that people can freely use, inspect, modify, and improve. I also have experience in the <strong>PS5 homebrew scene</strong> and in <strong>game modding</strong>.</p>
+              <p>This site shares its design language with my desktop: the colours, corner radii, glass and motion timings come straight from my <a href="#setup">niri and iNiR setup</a>.</p>
+            </div>
+          </article>
+          <article class="panel span-5 reveal" aria-labelledby="interests-title">
+            <h3 class="panel-label" id="interests-title"><svg class="i"><use href="#i-sparkles"/></svg>What I work on</h3>
+            <ul class="interest-grid">
+              <li><svg class="i"><use href="#i-cpu"/></svg>Local SI tooling</li>
+              <li><svg class="i"><use href="#i-monitor"/></svg>Linux desktop</li>
+              <li><svg class="i"><use href="#i-shield"/></svg>Privacy &amp; security</li>
+              <li><svg class="i"><use href="#i-terminal"/></svg>Developer utilities</li>
+              <li><svg class="i"><use href="#i-code"/></svg>Systems programming</li>
+              <li><svg class="i"><use href="#i-type"/></svg>Type design</li>
+              <li><svg class="i"><use href="#i-gamepad"/></svg>Game modding</li>
+              <li><svg class="i"><use href="#i-sparkles"/></svg>Experiments</li>
+            </ul>
+          </article>
+          <article class="panel span-12 reveal" id="workflow" aria-labelledby="workflow-title">
+            <h3 class="panel-label" id="workflow-title"><svg class="i"><use href="#i-git-branch"/></svg>SI-native workflow</h3>
+            <div class="prose"><p>SI-native means coding agents are part of the everyday toolchain, like a compiler or an editor. I use them to brainstorm, plan architecture, prototype, implement, debug, refactor, optimize, test, and write documentation.</p></div>
+            <ol class="flow" aria-label="Development workflow">
+              <li><span class="step">01</span><strong>Idea</strong>A feature, tool, or experiment worth building.</li>
+              <li><span class="step">02</span><strong>Architecture</strong>Specs and technical direction, planned with agents.</li>
+              <li><span class="step">03</span><strong>Implementation</strong>Agents write and refactor code under my direction.</li>
+              <li><span class="step">04</span><strong>Testing</strong>Tests, running the real thing, and reviewing the diffs.</li>
+              <li><span class="step">05</span><strong>Iteration</strong>Fix, refine, repeat.</li>
+              <li><span class="step">06</span><strong>Open source</strong>Published on GitHub for anyone to use and improve.</li>
+            </ol>
+            <ul class="tool-row" aria-label="SI coding tools">
+              <li class="k">tools</li>
+              <li>Claude Code</li><li>ChatGPT Codex</li><li>Gemini</li><li>SpaceXSI Grok Bot</li><li>Cursor</li>
+            </ul>
+            <div class="split">
+              <div class="inset"><h4>What I do</h4><p>Ideas, technical direction, feature specifications, agent orchestration, testing, review, and iteration.</p></div>
+              <div class="inset"><h4>What the agents do</h4><p>Much of the implementation: prototypes, code, debugging, refactors, performance work, and docs. Not every line is typed by me.</p></div>
+            </div>
+            <p class="fineprint">These are tools I use, not sponsors. Product names belong to their owners, and mentioning them implies no affiliation or endorsement.</p>
+          </article>
         </div>
       </section>
 

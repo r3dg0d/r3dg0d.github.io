@@ -54,6 +54,13 @@ def serve() -> tuple[http.server.ThreadingHTTPServer, str]:
     return srv, f"http://127.0.0.1:{srv.server_address[1]}"
 
 
+def settle(page: Page, timeout: int = 4000) -> None:
+    """Wait until smooth scrolling has stopped (scrollY unchanged for ~150 ms)."""
+    page.wait_for_function("""() => new Promise(r => { let y = scrollY, n = 0;
+        const t = setInterval(() => { if (scrollY === y) { if (++n > 3) { clearInterval(t); r(true); } } else { y = scrollY; n = 0; } }, 50); })""",
+        timeout=timeout)
+
+
 def open_page(browser, base: str, w: int, h: int = 900, **kw) -> tuple[Page, list[str], list[str]]:
     ctx = browser.new_context(viewport={"width": w, "height": h}, **kw)
     page = ctx.new_page()
@@ -104,7 +111,7 @@ def test_navigation(browser, base: str) -> None:
     page, errors, _ = open_page(browser, base, 1440)
     for sid in ("about", "projects", "setup", "contact"):
         page.click(f'.nav a[href="#{sid}"]')
-        page.wait_for_timeout(900)
+        settle(page)
         cur = page.get_attribute(f'.nav a[href="#{sid}"]', "aria-current")
         check(cur == "true", f"nav: clicking {sid} does not mark it current")
         top = page.evaluate(f"document.getElementById('{sid}').getBoundingClientRect().top")
@@ -136,7 +143,7 @@ def test_mobile_menu(browser, base: str) -> None:
     check(page.evaluate("document.activeElement.classList.contains('menu-btn')"), "menu: focus not returned to button")
     btn.click()
     page.click("#menu a[href='#projects']")
-    page.wait_for_timeout(900)
+    settle(page)
     check(page.get_attribute("#menu", "hidden") is not None, "menu: does not close after choosing a link")
     top = page.evaluate("document.getElementById('projects').getBoundingClientRect().top")
     check(-5 < top < 140, f"menu: did not navigate to #projects (top={top})")
@@ -181,7 +188,7 @@ def test_palette(browser, base: str) -> None:
     page.keyboard.press("/")
     page.keyboard.type("setup")
     page.keyboard.press("Enter")
-    page.wait_for_timeout(1500)
+    settle(page)
     top = page.evaluate("document.getElementById('setup').getBoundingClientRect().top")
     check(-5 < top < 140, f"palette: Enter on 'setup' did not jump (top={top})")
     page.keyboard.press("Control+k")
