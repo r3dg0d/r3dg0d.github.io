@@ -332,6 +332,12 @@ kbd{font-family:var(--font-mono);font-size:11px;padding:1px 6px;border-radius:6p
 @media (max-width:1099px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.project-lead{grid-row:auto}}
 @media (max-width:679px){.projects{grid-template-columns:1fr}.project-lead{grid-column:auto}}
 
+/* how-it's-built bridge between featured work and the directory */
+.how{display:flex;align-items:center;gap:14px;margin-top:var(--gap);padding:14px 18px;border-radius:var(--r-lg);border:1px solid var(--line-accent);background:linear-gradient(90deg,rgba(49,116,194,.12),rgba(49,116,194,.03) 60%);color:var(--text-2);font-size:var(--fs-sm)}
+.how strong{color:var(--text);font-weight:600}
+.how-ico{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:var(--r-sm);background:var(--accent-container);color:var(--accent)}
+.how .link{display:inline-block;padding-block:3px;white-space:nowrap}
+
 /* directory */
 .directory{margin-top:var(--gap)}
 .dir-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s4)}
