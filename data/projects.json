@@ -46,7 +46,14 @@
         "Eight modes: planetarium, Earth globe, satellites, flights, launches and an ascent simulator",
         "5,044 catalog stars and all 88 constellations, satellites on real SGP4 orbits",
         "A rocket simulator on RK4 physics whose autopilot genuinely reaches orbit"
-      ]
+      ],
+      "image": {
+        "src": "/assets/img/projects/aetherra.webp",
+        "small": "/assets/img/projects/aetherra-720.webp",
+        "width": 1280,
+        "height": 800,
+        "alt": "aetherra's Orbit mode: Earth with the ISS orbit line, a satellite-groups panel and an ISS panel listing upcoming passes."
+      }
     },
     {
       "name": "stream-able",

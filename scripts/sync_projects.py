@@ -87,6 +87,9 @@ def cards_html(d: dict, gh: dict | None = None) -> str:
         meta = gh["repos"].get(p["name"], {})
         tags = "".join(f"<li>{e(t)}</li>" for t in p["tags"])
         hl = "".join(f'<li>{icon("check")}{e(h)}</li>' for h in p.get("highlights", []))
+        im = p.get("image")
+        shot = (f'              <figure class="project-shot"><img src="{e(im["src"])}" srcset="{e(im["small"])} 720w, {e(im["src"])} {im["width"]}w" '
+                f'sizes="(min-width: 1100px) 860px, 100vw" width="{im["width"]}" height="{im["height"]}" loading="lazy" decoding="async" alt="{e(im["alt"])}"></figure>\n') if im else ""
         hl_html = f'              <ul class="highlights" aria-label="Highlights">{hl}</ul>\n' if hl else ""
         rel = meta.get("release")
         extra = []
@@ -102,6 +105,7 @@ def cards_html(d: dict, gh: dict | None = None) -> str:
         out.append(
             f'            <li class="project{" project-lead" if i == 0 else ""}" id="p-{e(p["name"])}" data-cat="{e(p["category"])}">\n'
             f'              <div class="project-head"><span class="cat">{e(labels[p["category"]])}</span>{icon("arrow-up-right", "i go")}</div>\n'
+            + shot +
             f'              <h3><a class="name" href="{url(d["owner"], p["name"])}">{e(p["name"])}'
             '<span class="visually-hidden"> on GitHub</span></a></h3>\n'
             f'              <p class="desc">{e(p["description"])}</p>\n'
